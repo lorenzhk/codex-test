@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CardVault Collector</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Sport Card Showcase</p>
+          <h1>CardVault Collector</h1>
+          <p class="lead">
+            Upload your favorite sport cards, tag details, and build a collection you
+            can show off to friends and fellow collectors.
+          </p>
+        </div>
+        <div class="hero-card">
+          <h2>Collection at a glance</h2>
+          <div class="stats">
+            <div>
+              <span id="total-cards">0</span>
+              <p>Total cards</p>
+            </div>
+            <div>
+              <span id="total-sports">0</span>
+              <p>Sports</p>
+            </div>
+            <div>
+              <span id="total-teams">0</span>
+              <p>Teams</p>
+            </div>
+          </div>
+          <p class="note">All cards are stored locally in your browser.</p>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="form-section">
+          <h2>Add a card</h2>
+          <form id="card-form">
+            <label class="upload-area" for="card-photo">
+              <input id="card-photo" type="file" accept="image/*" required />
+              <div class="upload-preview" id="upload-preview">
+                <span>Upload a photo</span>
+                <p>Drag & drop or click to select</p>
+              </div>
+            </label>
+            <div class="field-grid">
+              <label>
+                Player name
+                <input id="player-name" type="text" placeholder="e.g. Serena Williams" required />
+              </label>
+              <label>
+                Sport
+                <input id="sport" type="text" placeholder="e.g. Tennis" required />
+              </label>
+              <label>
+                Team / Club
+                <input id="team" type="text" placeholder="e.g. Los Angeles Lakers" required />
+              </label>
+              <label>
+                Year
+                <input id="year" type="number" placeholder="e.g. 2020" min="1800" max="2100" required />
+              </label>
+            </div>
+            <label>
+              Notes
+              <textarea id="notes" rows="3" placeholder="Add condition, grading, or other details."></textarea>
+            </label>
+            <button type="submit">Add to collection</button>
+          </form>
+        </section>
+
+        <section class="collection-section">
+          <div class="collection-header">
+            <div>
+              <h2>Your collection</h2>
+              <p>Pin favorites and keep them organized with custom tags.</p>
+            </div>
+            <div class="filter">
+              <input id="search" type="search" placeholder="Search cards" />
+              <select id="sport-filter">
+                <option value="">All sports</option>
+              </select>
+            </div>
+          </div>
+          <div id="collection" class="collection-grid"></div>
+          <p id="empty-state" class="empty-state">
+            Start your collection by uploading your first card photo.
+          </p>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
